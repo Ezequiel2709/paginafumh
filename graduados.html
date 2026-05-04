@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graduados - FUMH Buenavista</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            background: #F9FBF9;
+            color: #2D4A3E;
+            line-height: 1.5;
+        }
+
+        /* ========== COLORES ESTILO COMPASSION INTERNATIONAL ========== */
+        /* Verde esperanza, azul suave, toques cálidos */
+        :root {
+            --compass-green: #0e2118;
+            --compass-light-green: #E8F3EE;
+            --compass-teal: #3A8C6E;
+            --compass-warm: #ca711e;
+            --compass-soft-blue: #D6EAF0;
+            --compass-dark: #d2e2dd;
+            --compass-gray: #F4F6F4;
+        }
+
+        /* ========== HEADER CON EFECTO HIDE/SHOW ON SCROLL ========== */
+        .header-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #2c3e50;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            z-index: 1000;
+            transition: transform 0.35s ease-in-out;
+            transform: translateY(0);
+        }
+        .header-nav.hidden {
+            transform: translateY(-100%);
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            flex-wrap: wrap;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--compass-warm);
+        }
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--compass-dark);
+            letter-spacing: -0.3px;
+        }
+        .logo-text span {
+            color: var(--compass-warm);
+        }
+        .dropdown-menu {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+            align-items: center;
+        }
+        .dropdown-menu li a {
+            color: var(--compass-dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            padding: 8px 14px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+        .dropdown-menu li a:hover {
+            background: var(--compass-light-green);
+            color: var(--compass-green);
+        }
+        .dropdown-menu li:last-child a {
+            background: var(--compass-warm);
+            color: #2c3e50;
+            padding: 8px 22px;
+            box-shadow: 0 2px 8px rgba(245,166,91,0.3);
+        }
+        .dropdown-menu li:last-child a:hover {
+            background: #e08e3a;
+            transform: scale(1.02);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 2.5px;
+            background: var(--compass-dark);
+            margin: 4px 0;
+            border-radius: 3px;
+        }
+        @media (max-width: 850px) {
+            .dropdown-menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                background: white;
+                padding: 1.5rem;
+                border-radius: 28px;
+                margin-top: 1rem;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            }
+            .dropdown-menu.active {
+                display: flex;
+            }
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* ========== SECCIÓN PRINCIPAL (sin botón volver) ========== */
+        .main-graduados {
+            max-width: 1280px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+        /* Encabezado tipo Compassion */
+        .hero-compass {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .hero-compass h1 {
+            font-size: 2.8rem;
+            color: var(--compass-dark);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .hero-compass h1 i {
+            color: var(--compass-warm);
+            margin-right: 12px;
+        }
+        .hero-compass .subtitle {
+            font-size: 1.1rem;
+            color: #5B7C6B;
+            margin-top: 12px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-compass .underline {
+            width: 80px;
+            height: 3px;
+            background: var(--compass-warm);
+            margin: 20px auto 0;
+            border-radius: 4px;
+        }
+
+        /* GALERÍA DE TARJETAS - estilo cálido y moderno */
+        .grid-graduados {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 32px;
+            margin: 40px 0;
+        }
+        .grad-card {
+            background: rgb(255, 255, 255);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            border: 1px solid #E2ECE6;
+        }
+        .grad-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(44,110,79,0.12);
+            border-color: var(--compass-teal);
+        }
+        .img-wrapper-card {
+            height: 280px;
+            overflow: hidden;
+            background: var(--compass-light-green);
+        }
+        .img-wrapper-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .grad-card:hover .img-wrapper-card img {
+            transform: scale(1.04);
+        }
+        .card-content {
+            padding: 1.6rem;
+        }
+        .nombre {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--compass-dark);
+            margin-bottom: 4px;
+        }
+        .promo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--compass-light-green);
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--compass-green);
+            margin-bottom: 14px;
+        }
+        .tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .tag-item {
+            background: #f5f0f0;
+            color: var(--compass-teal);
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        .frase {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #E2ECE6;
+            font-size: 0.85rem;
+            color: #5A7568;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .frase i {
+            color: var(--compass-warm);
+        }
+        /* placeholder adicional */
+        .card-placeholder {
+            background: #FEFCF7;
+            border: 2px dashed #D0E2D8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 440px;
+        }
+        .card-placeholder i {
+            font-size: 3rem;
+            color: #BED6CB;
+            margin-bottom: 12px;
+        }
+        /* sección de impacto */
+        .impact-section {
+            background: var(--compass-light-green);
+            border-radius: 32px;
+            padding: 40px 32px;
+            text-align: center;
+            margin: 40px 0 20px;
+        }
+        .impact-section h3 {
+            font-size: 1.7rem;
+            color: var(--compass-dark);
+            font-weight: 700;
+        }
+        .impact-stats {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+        .impact-stats span {
+            background: white;
+            padding: 8px 24px;
+            border-radius: 60px;
+            color: var(--compass-green);
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        footer {
+            background: var(--compass-dark);
+            color: #d3cfe3;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+            margin-top: 30px;
+        }
+        @media (max-width: 700px) {
+            .hero-compass h1 { font-size: 2rem; }
+            .main-graduados { margin-top: 90px; }
+            .nombre { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== HEADER CON EFECTO HIDE/SHOW (SCROLL) ========== -->
+<header class="header-nav" id="headerNav">
+    <div class="container">
+        <nav>
+            <div class="logo-container">
+                <img src="imagenes-fum/logotipofundacion.jpeg" alt="Logo FUMH" class="logo-img">
+                <div class="logo-text">FUMH <span>Buenavista</span></div>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="dropdown-menu" id="dropdownMenu">
+                <li><a href="index.html#inicio">Inicio</a></li>
+                <li><a href="index.html#nosotros">Nosotros</a></li>
+                <li><a href="index.html#programas">Programas</a></li>
+                <li><a href="index.html#ayudar">Cómo Ayudar</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+                <li><a href="graduados.html">Graduados</a></li>
+                <li><a href="ayuda-solidaria.html" style="background: var(--compass-warm); color: white;"> Donar Ahora</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- ========== CONTENIDO PRINCIPAL (SIN BOTÓN VOLVER) ========== -->
+<main class="main-graduados">
+    <div class="hero-compass">
+        <h1><i class="fas fa-graduation-cap"></i> Nuestros Graduados</h1>
+        <div class="subtitle">Generaciones transformadas por la educación, la fe y el amor de Cristo</div>
+        <div class="underline"></div>
+    </div>
+
+    <!-- GALERÍA DE TARJETAS (con la información personal de cada uno) -->
+    <div class="grid-graduados">
+        <!-- 1. Promoción grupal -->
+        <div class="grad-card">
+            <div class="img-wrapper-card">
+                <img src="imagenes-fum/grupal2025.jpeg" alt="Promoción 2025">
+            </div>
+            <div class="card-content">
+                <div class="nombre">Promoción 2025</div>
+                <div class="promo-badge"><i class="fas fa-users"></i> Generación de Bendición</div>
+                <div class="tags-list">
+                    <span class="tag-item"> Unidad</span>
+                    <span class="tag-item"> Liderazgo Colectivo</span>
+                    <span class="tag-item"> Legado</span>
+                </div>
+                <div class="frase"><i class="fas fa-quote-left"></i> 24 jóvenes que dejaron huella, 100% compromiso comunitario</div>
+            </div>
+        </div>
+        <!-- 2. Nathalia Choré -->
+        <div class="grad-card">
+            <div class="img-wrapper-card">
+                <img src="imagenes-fum/naty.jpeg" alt="Nathalia Choré">
+            </div>
+            <div class="card-content">
+                <div class="nombre">Nathalia Choré</div>
+                <div class="promo-badge"><i class="fas fa-star"></i> Promoción 2025</div>
+                <div class="tags-list">
+                    <span class="tag-item"> Excelencia Académica</span>
+                    <span class="tag-item"> Arte y Cultura</span>
+                    <span class="tag-item"> Liderazgo</span>
+                </div>
+                <div class="frase"><i class="fas fa-microphone-alt"></i> "La creatividad es la inteligencia divina"</div>
+            </div>
+        </div>
+        <!-- 3. Lisbeth Mendoza -->
+        <div class="grad-card">
+            <div class="img-wrapper-card">
+                <img src="imagenes-fum/becka.jpeg" alt="Lisbeth Mendoza">
+            </div>
+            <div class="card-content">
+                <div class="nombre">Lisbeth Mendoza</div>
+                <div class="promo-badge"><i class="fas fa-hand-holding-heart"></i> Promoción 2025</div>
+                <div class="tags-list">
+                    <span class="tag-item"> Servicio Comunitario</span>
+                    <span class="tag-item"> Compromiso</span>
+                    <span class="tag-item">Trabajo en Equipo</span>
+                </div>
+                <div class="frase"><i class="fas fa-seedling"></i> "Servir es la mayor forma de liderar"</div>
+            </div>
+        </div>
+        <!-- 4. Josue López -->
+        <div class="grad-card">
+            <div class="img-wrapper-card">
+                <img src="imagenes-fum/josue.jpeg" alt="Josue López">
+            </div>
+            <div class="card-content">
+                <div class="nombre">Josue López</div>
+                <div class="promo-badge"><i class="fas fa-music"></i> Promoción 2025</div>
+                <div class="tags-list">
+                    <span class="tag-item"> Música</span>
+                    <span class="tag-item"> Superación</span>
+                    <span class="tag-item"> Perseverancia</span>
+                </div>
+                <div class="frase"><i class="fas fa-dove"></i> "Con cada nota, construyo esperanza"</div>
+            </div>
+        </div>
+        <!-- 5. Yasmin Garcia -->
+        <div class="grad-card">
+            <div class="img-wrapper-card">
+                <img src="imagenes-fum/yass.jpeg" alt="Yasmin Garcia">
+            </div>
+            <div class="card-content">
+                <div class="nombre">Yasmin Garcia</div>
+                <div class="promo-badge"><i class="fas fa-lightbulb"></i> Promoción 2025</div>
+                <div class="tags-list">
+                    <span class="tag-item"> Creatividad</span>
+                    <span class="tag-item"> Comunicación</span>
+                    <span class="tag-item"> Innovación</span>
+                </div>
+                <div class="frase"><i class="fas fa-globe"></i> "Innovar para servir, esa es mi misión"</div>
+            </div>
+        </div>
+        <!-- 6. Próximamente (placeholder) -->
+        <div class="grad-card card-placeholder">
+            <i class="fas fa-plus-circle"></i>
+            <h4 style="color: var(--compass-green);">Más Graduados</h4>
+            <p style="color: #7A9B8A;">Próximamente más historias de éxito</p>
+            <div style="margin-top: 12px; font-size: 0.7rem;"><i class="fas fa-hourglass-half"></i> Nuevas generaciones</div>
+        </div>
+    </div>
+
+    <!-- Sección inspiradora estilo Compassion -->
+    <div class="impact-section">
+        <h3><i class="fas fa-church"></i> Cada graduado, una historia de transformación</h3>
+        <p style="margin-top: 12px; max-width: 680px; margin-left: auto; margin-right: auto;">Gracias al apoyo de <strong>Compassion International</strong> y a la dedicación de nuestros maestros, estos jóvenes han alcanzado sueños que parecían imposibles.</p>
+        <div class="impact-stats">
+            <span><i class="fas fa-graduation-cap"></i> 100% continuidad</span>
+            <span><i class="fas fa-heart"></i> Valores cristianos</span>
+            <span><i class="fas fa-hands-helping"></i> Líderes comunitarios</span>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p><i class="fas fa-dove"></i> FUMH Buenavista — Formando líderes con propósito eterno · Graduados 2025</p>
+    <p style="margin-top: 8px;">“Instruye al niño en su camino, y aun cuando fuere viejo no se apartará de él” Proverbios 22:6</p>
+</footer>
+
+<script>
+    // ========== EFECTO HEADER OCULTAR/MOSTRAR AL HACER SCROLL ==========
+    let lastScrollY = window.scrollY;
+    const header = document.getElementById('headerNav');
+    
+    window.addEventListener('scroll', () => {
+        const currentScrollY = window.scrollY;
+        if (currentScrollY > lastScrollY && currentScrollY > 80) {
+            // Scroll hacia abajo -> ocultar header
+            header.classList.add('hidden');
+        } else {
+            // Scroll hacia arriba -> mostrar header
+            header.classList.remove('hidden');
+        }
+        lastScrollY = currentScrollY;
+    });
+    
+    // ========== MENÚ HAMBURGUESA ==========
+    const hamburger = document.getElementById('hamburger');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    if (hamburger && dropdownMenu) {
+        hamburger.addEventListener('click', () => {
+            dropdownMenu.classList.toggle('active');
+        });
+        // Cerrar al hacer click en un enlace
+        const menuLinks = dropdownMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                dropdownMenu.classList.remove('active');
+            });
+        });
+    }
+</script>
+
+</body>
+</html>

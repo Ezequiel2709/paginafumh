@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programas - FUMH Buenavista</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ============================================
+           ESTILOS ESPECÍFICOS PARA PROGRAMAS
+           ============================================ */
+        
+        /* FIX para el espacio blanco del header */
+        body {
+            padding-top: 65px;
+        }
+        
+        .programas-page {
+            padding-top: 0;
+            min-height: 100vh;
+        }
+        
+        /* Hero Section */
+        .programas-hero {
+            position: relative;
+            width: 100%;
+            height: 60vh;
+            min-height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: -65px;
+            padding-top: 65px;
+            margin-bottom: 0;
+        }
+        
+        .programas-hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.5);
+        }
+        
+        .programas-hero-content p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Contenedor principal */
+        .programas-container {
+            max-width: 1300px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+        }
+        
+        /* Sección introductoria */
+        .intro-programas {
+            text-align: center;
+            margin: 60px 0 40px;
+        }
+        
+        .intro-programas h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .intro-programas h2 i {
+            color: #3498db;
+            margin-right: 15px;
+        }
+        
+        .intro-programas p {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .intro-programas .separator {
+            width: 80px;
+            height: 4px;
+            background: #2c3e50;
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+        
+        /* Grid de programas principales */
+        .programas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+        
+        /* Tarjeta de programa */
+        .programa-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .programa-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.2);
+        }
+        
+        /* ===== CARRUSEL PARA CADA PROGRAMA ===== */
+        .carrusel-programa {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            background: #1a1a2e;
+        }
+        
+        .carrusel-slides {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .carrusel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+        
+        .carrusel-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        
+        .carrusel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .carrusel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        
+        .carrusel-btn:hover {
+            background: rgba(0,0,0,0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .carrusel-prev {
+            left: 10px;
+        }
+        
+        .carrusel-next {
+            right: 10px;
+        }
+        
+        .carrusel-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+        
+        .carrusel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .carrusel-dot.active {
+            background: #2c3e50;
+            transform: scale(1.2);
+        }
+        
+        .programa-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #2c3e50;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            z-index: 15;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .programa-info {
+            padding: 25px;
+        }
+        
+        .programa-info h3 {
+            font-size: 1.6rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .programa-info h3 i {
+            color: #3498db;
+            font-size: 1.5rem;
+        }
+        
+        .programa-info p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .programa-detalle {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .detalle-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #3498db;
+        }
+        
+        .detalle-item i {
+            font-size: 0.85rem;
+        }
+        
+        /* Sección de Cumpleaños (destacada) */
+        .cumpleanos-section {
+            background: linear-gradient(135deg, #2c3e50, #3b6289);
+            border-radius: 30px;
+            padding: 50px;
+            margin: 60px 0;
+            color: white;
+        }
+        
+        .cumpleanos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .cumpleanos-info h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .cumpleanos-info h2 i {
+            margin-right: 15px;
+        }
+        
+        .cumpleanos-info p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0.95;
+            margin-bottom: 25px;
+        }
+        
+        .trimestres {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .trimestre {
+            background: rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .trimestre .meses {
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        .trimestre .fecha {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+        
+        .cumpleanos-imagen img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        /* Carrusel de Cumpleaños */
+        .carrusel-cumpleanos {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .carrusel-cumpleanos .carrusel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        
+        .carrusel-cumpleanos .carrusel-slide.active {
+            opacity: 1;
+        }
+        
+        .carrusel-cumpleanos .carrusel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Estadísticas */
+        .stats-programas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 60px 0;
+        }
+        
+        .stat-programa {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .stat-programa:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        .stat-programa i {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .stat-programa .numero {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2c3e50;
+        }
+        
+        .stat-programa p {
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+        
+        /* Call to Action */
+        .cta-programas {
+            text-align: center;
+            background: linear-gradient(135deg, #2c3e50, #1a2632);
+            padding: 60px;
+            border-radius: 30px;
+            color: white;
+            margin: 60px 0;
+        }
+        
+        .cta-programas h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-programas p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .btn-programa {
+            background: #e74c3c;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-programa:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .programas-hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cumpleanos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .programas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .trimestres {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-1 { transition-delay: 0.2s; }
+        .delay-2 { transition-delay: 0.4s; }
+        .delay-3 { transition-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Header con submenú para Programas -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav>
+                <div class="logo-container">
+                    <img src="imagenes-fum/logotipofundacion.jpeg" alt="Logo FUMH" class="logo-img">
+                    <div class="logo-text">FUMH Buenavista</div>
+                </div>
+                <button class="hamburger" id="hamburger" aria-label="Menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="dropdown-menu" id="dropdownMenu">
+                    <li><a href="index.html#inicio" class="menu-enlace">Inicio</a></li>
+                    <li class="menu-item has-submenu">
+                        <a href="index.html#nosotros" class="menu-enlace">
+                            Nosotros 
+                            <span class="submenu-arrow">▼</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="vision.html" class="submenu-enlace"> Visión</a></li>
+                            <li><a href="mision.html" class="submenu-enlace"> Misión</a></li>
+                            <li><a href="director.html" class="submenu-enlace"> Director y Plantel</a></li>
+                            <li><a href="ubicacion.html" class="submenu-enlace"> ¿Dónde Trabajamos?</a></li>
+                            <li><a href="hacemos.html" class="submenu-enlace"> ¿Qué Hacemos?</a></li>
+                        </ul>
+                    </li>
+                    <!-- SUBMENÚ DE PROGRAMAS -->
+                    <li class="menu-item has-submenu">
+                        <a href="programas.html" class="menu-enlace">
+                            Programas 
+                            <span class="submenu-arrow">▼</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="#voley" class="submenu-enlace"> 🏐 Voleibol</a></li>
+                            <li><a href="#computo" class="submenu-enlace"> 💻 Sala de Cómputo</a></li>
+                            <li><a href="#horafeliz" class="submenu-enlace"> 😊 Hora Feliz</a></li>
+                            <li><a href="#cumpleanos" class="submenu-enlace"> 🎂 Cumpleaños</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="index.html#ayudar" class="menu-enlace">Cómo Ayudar</a></li>
+                    <li><a href="index.html#contacto" class="menu-enlace">Contacto</a></li>
+                    <li><a href="graduados.html" class="menu-enlace">Graduados</a></li>
+                    <li><a href="ayuda-solidaria.html" class="menu-enlace">Donaciones</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PÁGINA DE PROGRAMAS -->
+    <main class="programas-page">
+        <!-- Hero Section -->
+        <section class="programas-hero">
+            <div class="programas-hero-content">
+                <h1>📋 Nuestros Programas</h1>
+                <p>Conoce las diferentes actividades y programas que ofrecemos para el desarrollo integral de niños y jóvenes</p>
+            </div>
+        </section>
+
+        <div class="programas-container">
+            <!-- Introducción -->
+            <div class="intro-programas fade-in">
+                <h2><i class="fas fa-star-of-life"></i> Programas que Transforman</h2>
+                <div class="separator"></div>
+                <p>En FUMH Buenavista desarrollamos programas enfocados en el crecimiento espiritual, académico, deportivo y social de cada niño y joven.</p>
+            </div>
+
+            <!-- Grid de Programas Principales con CARRUSELES -->
+            <div class="programas-grid">
+                <!-- Programa 1: Voleibol -->
+                <div class="programa-card fade-in" id="voley">
+                    <div class="programa-badge">🟢 Activo</div>
+                    <div class="carrusel-programa" id="carruselVoley">
+                        <div class="carrusel-slides">
+                            <div class="carrusel-slide active">
+                                <img src="imagenes-fum/deporte1.jpeg" alt="Voleibol 1" onerror="this.src='https://images.unsplash.com/photo-1599058917212-d750089bc07e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'">
+                            </div>
+                            <div class="carrusel-slide">
+                                <img src="imagenes-fum/deporte2.jpeg" alt="Voleibol 2" onerror="this.src='https://images.unsplash.com/photo-1542810633-712c4b7b8b3a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'">
+                            </div>
+                            <div class="carrusel-slide">
+                                <img src="imagenes-fum/deporte3.jpeg" alt="Voleibol 3" onerror="this.src='https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'">
+                            </div>
+                            <div class="carrusel-slide">
+                                <img src="imagenes-fum/deporte4.jpeg" alt="Voleibol 4" onerror="this.src='https://images.unsplash.com/photo-1542810633-712c4b7b8b3a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'">
+                            </div>
+                        </div>
+                        <button class="carrusel-btn carrusel-prev" onclick="cambiarSlide('carruselVoley', -1)">❮</button>
+                        <button class="carrusel-btn carrusel-next" onclick="cambiarSlide('carruselVoley', 1)">❯</button>
+                        <div class="carrusel-dots" id="dotsVoley"></div>
+                    </div>
+                    <div class="programa-info">
+                        <h3><i class="fas fa-volleyball-ball"></i> Equipo de Voleibol</h3>
+                        <p>Contamos con un equipo de voleibol formado por jóvenes de la institución y la iglesia. El deporte como herramienta de formación, disciplina y hermandad.</p>
+                        <div class="programa-detalle">
+                            <span class="detalle-item"><i class="fas fa-calendar"></i> Entrenamientos: Martes y Jueves</span>
+                            <span class="detalle-item"><i class="fas fa-clock"></i> 4:00 PM - 6:00 PM</span>
+                            <span class="detalle-item"><i class="fas fa-users"></i> Equipo mixto</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Programa 2: Sala de Cómputo -->
+                <div class="programa-card fade-in delay-1" id="computo">
+                    <div class="programa-badge">🟢 Activo</div>
+                    <div class="carrusel-programa" id="carruselComputo">
+                        <div class="carrusel-slides">
+                            <div class="carrusel-slide active">
+                                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Sala de cómputo 1">
+                            </div>
+                            <div class="carrusel-slide">
+                                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Sala de cómputo 2">
+                            </div>
+                            <div class="carrusel-slide">
+                                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Sala de cómputo 3">
+                            </div>
+                        </div>
+                        <button class="carrusel-btn carrusel-prev" onclick="cambiarSlide('carruselComputo', -1)">❮</button>
+                        <button class="carrusel-btn carrusel-next" onclick="cambiarSlide('carruselComputo', 1)">❯</button>
+                        <div class="carrusel-dots" id="dotsComputo"></div>
+                    </div>
+                    <div class="programa-info">
+                        <h3><i class="fas fa-laptop-code"></i> Sala de Cómputo</h3>
+                        <p>Espacio equipado con computadoras para que los niños y jóvenes aprendan habilidades digitales, acceso a internet educativo y refuerzo escolar tecnológico.</p>
+                        <div class="programa-detalle">
+                            <span class="detalle-item"><i class="fas fa-laptop"></i> 15 computadoras</span>
+                            <span class="detalle-item"><i class="fas fa-wifi"></i> Internet educativo</span>
+                            <span class="detalle-item"><i class="fas fa-chalkboard-user"></i> Clases semanales</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Programa 3: Hora Feliz -->
+                <div class="programa-card fade-in delay-2" id="horafeliz">
+                    <div class="programa-badge">🟢 Activo</div>
+                    <div class="carrusel-programa" id="carruselHoraFeliz">
+                        <div class="carrusel-slides">
+                            <div class="carrusel-slide active">
+                                <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Hora Feliz 1">
+                            </div>
+                            <div class="carrusel-slide">
+                                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Hora Feliz 2">
+                            </div>
+                            <div class="carrusel-slide">
+                                <img src="https://images.unsplash.com/photo-1488521787991-44ad5e7d5a5d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Hora Feliz 3">
+                            </div>
+                        </div>
+                        <button class="carrusel-btn carrusel-prev" onclick="cambiarSlide('carruselHoraFeliz', -1)">❮</button>
+                        <button class="carrusel-btn carrusel-next" onclick="cambiarSlide('carruselHoraFeliz', 1)">❯</button>
+                        <div class="carrusel-dots" id="dotsHoraFeliz"></div>
+                    </div>
+                    <div class="programa-info">
+                        <h3><i class="fas fa-smile-beam"></i> Hora Feliz</h3>
+                        <p>Programa de evangelización infantil que se realiza en el Barrio Los Tajibos. Llevamos el amor de Cristo a través de canciones, juegos, manualidades y enseñanza bíblica.</p>
+                        <div class="programa-detalle">
+                            <span class="detalle-item"><i class="fas fa-map-marker-alt"></i> Barrio Los Tajibos</span>
+                            <span class="detalle-item"><i class="fas fa-calendar"></i> Sábados 3:00 PM</span>
+                            <span class="detalle-item"><i class="fas fa-bible"></i> Evangelización infantil</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección especial: Cumpleaños Trimestrales -->
+            <section class="cumpleanos-section fade-in" id="cumpleanos">
+                <div class="cumpleanos-grid">
+                    <div class="cumpleanos-info">
+                        <h2><i class="fas fa-birthday-cake"></i> Cumpleaños Trimestrales</h2>
+                        <p>Cada 3 meses celebramos juntos los cumpleaños de todos los niños que cumplen años en ese período. Una fiesta llena de alegría, pastel, regalos y amor.</p>
+                        <div class="trimestres">
+                            <div class="trimestre">
+                                <div class="meses">🎉 Enero - Febrero - Marzo</div>
+                                <div class="fecha">Celebración: Último sábado de Marzo</div>
+                            </div>
+                            <div class="trimestre">
+                                <div class="meses">🎉 Abril - Mayo - Junio</div>
+                                <div class="fecha">Celebración: Último sábado de Junio</div>
+                            </div>
+                            <div class="trimestre">
+                                <div class="meses">🎉 Julio - Agosto - Septiembre</div>
+                                <div class="fecha">Celebración: Último sábado de Septiembre</div>
+                            </div>
+                            <div class="trimestre">
+                                <div class="meses">🎉 Octubre - Noviembre - Diciembre</div>
+                                <div class="fecha">Celebración: Último sábado de Diciembre</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carrusel-cumpleanos" id="carruselCumpleanos">
+                        <div class="carrusel-slide active">
+                            <img src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Cumpleaños 1">
+                        </div>
+                        <div class="carrusel-slide">
+                            <img src="https://images.unsplash.com/photo-1576919228236-a9c2cf33d508?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Cumpleaños 2">
+                        </div>
+                        <div class="carrusel-slide">
+                            <img src="https://images.unsplash.com/photo-1562616896-ba9a3f0bcd8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Cumpleaños 3">
+                        </div>
+                        <button class="carrusel-btn carrusel-prev" onclick="cambiarSlide('carruselCumpleanos', -1)">❮</button>
+                        <button class="carrusel-btn carrusel-next" onclick="cambiarSlide('carruselCumpleanos', 1)">❯</button>
+                        <div class="carrusel-dots" id="dotsCumpleanos"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Estadísticas de impacto -->
+            <div class="stats-programas">
+                <div class="stat-programa fade-in">
+                    <i class="fas fa-child"></i>
+                    <div class="numero">125+</div>
+                    <p>Niños beneficiados</p>
+                </div>
+                <div class="stat-programa fade-in delay-1">
+                    <i class="fas fa-futbol"></i>
+                    <div class="numero">5</div>
+                    <p>Disciplinas deportivas</p>
+                </div>
+                <div class="stat-programa fade-in delay-2">
+                    <i class="fas fa-church"></i>
+                    <div class="numero">3</div>
+                    <p>Barrios alcanzados</p>
+                </div>
+                <div class="stat-programa fade-in delay-3">
+                    <i class="fas fa-calendar-check"></i>
+                    <div class="numero">4</div>
+                    <p>Fiestas de cumpleaños/año</p>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <section class="cta-programas fade-in">
+                <h2>✨ ¿Quieres ser parte de nuestros programas?</h2>
+                <p>Ya sea como voluntario, padrino o colaborador, tu apoyo es importante para seguir transformando vidas.</p>
+                <a href="index.html#contacto" class="btn-programa">
+                    <i class="fas fa-handshake"></i> Quiero participar
+                </a>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3>FUMH Buenavista</h3>
+                <p>Centro Compassion International - Transformando vidas con el amor de Cristo</p>
+                <p>© 2024 Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botones Flotantes -->
+    <div class="botones-flotantes-redes">
+        <a href="https://www.facebook.com/share/1AucNBnLng/" target="_blank" class="btn-red-flotante btn-red-facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.tiktok.com/@fundacin.monte.ho?_r=1&_t=ZS-965lnOkkZYS" target="_blank" class="btn-red-flotante btn-red-tiktok">
+            <i class="fab fa-tiktok"></i>
+        </a>
+        <a href="https://wa.me/59174667906" target="_blank" class="btn-red-flotante btn-red-whatsapp">
+            <i class="fab fa-whatsapp"></i>
+            <span class="badge-whatsapp">!</span>
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Función para inicializar los dots de cada carrusel
+        function inicializarDots(carruselId) {
+            const carrusel = document.getElementById(carruselId);
+            if (!carrusel) return;
+            const slides = carrusel.querySelectorAll('.carrusel-slide');
+            const dotsContainer = carrusel.querySelector('.carrusel-dots');
+            if (!dotsContainer || slides.length === 0) return;
+            
+            dotsContainer.innerHTML = '';
+            slides.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.classList.add('carrusel-dot');
+                if (index === 0) dot.classList.add('active');
+                dot.onclick = () => irASlide(carruselId, index);
+                dotsContainer.appendChild(dot);
+            });
+        }
+        
+        // Actualizar dots activos
+        function actualizarDots(carruselId) {
+            const carrusel = document.getElementById(carruselId);
+            if (!carrusel) return;
+            const slides = carrusel.querySelectorAll('.carrusel-slide');
+            const dots = carrusel.querySelectorAll('.carrusel-dot');
+            let activeIndex = 0;
+            slides.forEach((slide, idx) => {
+                if (slide.classList.contains('active')) activeIndex = idx;
+            });
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === activeIndex);
+            });
+        }
+        
+        // Cambiar slide
+        function cambiarSlide(carruselId, direccion) {
+            const carrusel = document.getElementById(carruselId);
+            if (!carrusel) return;
+            const slides = carrusel.querySelectorAll('.carrusel-slide');
+            let activeIndex = 0;
+            slides.forEach((slide, idx) => {
+                if (slide.classList.contains('active')) activeIndex = idx;
+            });
+            slides[activeIndex].classList.remove('active');
+            let newIndex = activeIndex + direccion;
+            if (newIndex < 0) newIndex = slides.length - 1;
+            if (newIndex >= slides.length) newIndex = 0;
+            slides[newIndex].classList.add('active');
+            actualizarDots(carruselId);
+        }
+        
+        // Ir a slide específico
+        function irASlide(carruselId, index) {
+            const carrusel = document.getElementById(carruselId);
+            if (!carrusel) return;
+            const slides = carrusel.querySelectorAll('.carrusel-slide');
+            slides.forEach((slide, idx) => {
+                slide.classList.toggle('active', idx === index);
+            });
+            actualizarDots(carruselId);
+        }
+        
+        // Auto-carrusel para cada programa
+        function iniciarAutoCarrusel(carruselId, intervalo = 4000) {
+            setInterval(() => {
+                cambiarSlide(carruselId, 1);
+            }, intervalo);
+        }
+        
+        // Inicializar todos los carruseles al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar dots
+            inicializarDots('carruselVoley');
+            inicializarDots('carruselComputo');
+            inicializarDots('carruselHoraFeliz');
+            inicializarDots('carruselCumpleanos');
+            
+            // Iniciar auto-carrusel (cambian solos cada 4 segundos)
+            iniciarAutoCarrusel('carruselVoley', 4000);
+            iniciarAutoCarrusel('carruselComputo', 4000);
+            iniciarAutoCarrusel('carruselHoraFeliz', 4000);
+            iniciarAutoCarrusel('carruselCumpleanos', 5000);
+            
+            // Animaciones al scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            function checkFade() {
+                fadeElements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 100) {
+                        el.classList.add('visible');
+                    }
+                });
+            }
+            checkFade();
+            window.addEventListener('scroll', checkFade);
+            
+            console.log('📋 Página de Programas con carruseles cargada correctamente');
+        });
+    </script>
+</body>
+</html>

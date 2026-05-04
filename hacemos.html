@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Qué Hacemos? - FUMH Buenavista</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ============================================
+           ESTILOS ESPECÍFICOS PARA ¿QUÉ HACEMOS?
+           ============================================ */
+        
+        /* FIX para el espacio blanco del header */
+        body {
+            padding-top: 65px;
+        }
+        
+        .hacemos-page {
+            padding-top: 0;
+            min-height: 100vh;
+        }
+        
+        /* Hero Section - CORREGIDO */
+        .hacemos-hero {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            min-height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1488521787991-44ad5e7d5a5d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: -65px;
+            padding-top: 65px;
+            margin-bottom: 0;
+        }
+        
+        .hacemos-hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.7);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hacemos-hero-content p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Contenedor principal */
+        .hacemos-container {
+            max-width: 1300px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+        }
+        
+        /* ===== INTRO CON CIFRAS ===== */
+        .intro-impacto {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0 80px;
+        }
+        
+        .impacto-item {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .impacto-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #3498db, #e74c3c, #f39c12);
+        }
+        
+        .impacto-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .impacto-icono {
+            width: 80px;
+            height: 80px;
+            background: #f0f7ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #3498db;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .impacto-item:hover .impacto-icono {
+            background: #3498db;
+            color: white;
+            transform: rotate(360deg);
+        }
+        
+        .impacto-numero {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #2c3e50;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        
+        .impacto-texto {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        /* ===== SECCIÓN CON TARJETAS DE ACTIVIDADES ===== */
+        .seccion-titulo {
+            text-align: center;
+            margin: 80px 0 40px;
+        }
+        
+        .seccion-titulo h2 {
+            font-size: 2.8rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .seccion-titulo h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #e74c3c;
+            margin: 15px auto 0;
+        }
+        
+        .seccion-titulo p {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .actividades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .actividad-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        
+        .actividad-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+        
+        .actividad-imagen {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .actividad-card:hover .actividad-imagen {
+            transform: scale(1.1);
+        }
+        
+        .actividad-contenido {
+            padding: 25px;
+            position: relative;
+        }
+        
+        .actividad-contenido h3 {
+            font-size: 1.6rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .actividad-contenido h3 i {
+            color: #e74c3c;
+        }
+        
+        .actividad-contenido p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .actividad-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        /* ===== SECCIÓN PATROCINIO (COMPASSION) ===== */
+        .patrocinio-section {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            padding: 80px 40px;
+            border-radius: 30px;
+            color: white;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .patrocinio-section::before {
+            content: '✉️';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            font-size: 300px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+        
+        .patrocinio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .patrocinio-contenido h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .patrocinio-contenido p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        
+        .patrocinio-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .patrocinio-stat {
+            text-align: center;
+        }
+        
+        .patrocinio-stat .numero {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #f1c40f;
+        }
+        
+        .patrocinio-stat .label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        .patrocinio-imagen {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transition: transform 0.5s ease;
+        }
+        
+        .patrocinio-imagen:hover {
+            transform: scale(1.05);
+        }
+        
+        /* ===== EQUIPO GAP (JÓVENES AYUDANTES) ===== */
+        .gap-section {
+            margin: 80px 0;
+        }
+        
+        .gap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .gap-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .gap-imagen {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+        
+        .gap-info {
+            padding: 20px;
+            background: linear-gradient(to top, #2c3e50, transparent);
+            color: white;
+            margin-top: -50px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .gap-info h4 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+        
+        .gap-info p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        
+        .gap-rol {
+            background: #e74c3c;
+            padding: 15px 20px;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* ===== ATENCIÓN MÉDICA ===== */
+        .medica-section {
+            background: #f8f9fa;
+            padding: 60px 40px;
+            border-radius: 30px;
+            margin: 80px 0;
+        }
+        
+        .medica-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .medica-item {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .medica-porcentaje {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #27ae60;
+            margin-bottom: 15px;
+        }
+        
+        .medica-porcentaje small {
+            font-size: 1.5rem;
+            color: #7f8c8d;
+        }
+        
+        .medica-icono {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+        
+        /* ===== DEPORTES Y OLIMPIADAS ===== */
+        .deportes-section {
+            margin: 80px 0;
+        }
+        
+        .deportes-destacado {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            padding: 50px;
+            border-radius: 30px;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .deportes-contenido h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .deportes-lista {
+            list-style: none;
+        }
+        
+        .deportes-lista li {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .deportes-imagen img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .olimpiadas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .olimpiada-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* ===== GALERÍA FINAL ===== */
+        .galeria-final {
+            margin: 100px 0;
+        }
+        
+        .galeria-final h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 50px;
+        }
+        
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-rows: 250px;
+            gap: 20px;
+        }
+        
+        .masonry-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            cursor: pointer;
+        }
+        
+        .masonry-item:nth-child(3n+1) {
+            grid-row: span 2;
+        }
+        
+        .masonry-item:nth-child(5n+2) {
+            grid-row: span 1;
+        }
+        
+        .masonry-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .masonry-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .masonry-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 30px 20px 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+        
+        .masonry-item:hover .masonry-overlay {
+            transform: translateY(0);
+        }
+        
+        /* ===== CARRUSEL VOLEY ===== */
+        .carrusel-voley {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        .carrusel-imagen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .carrusel-imagen.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .carrusel-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            padding: 30px 20px 20px;
+            color: white;
+            z-index: 3;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .carrusel-voley:hover .carrusel-overlay {
+            transform: translateY(0);
+        }
+
+        .carrusel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carrusel-control:hover {
+            background: rgba(230, 126, 34, 0.8);
+            border-color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carrusel-prev {
+            left: 20px;
+        }
+
+        .carrusel-next {
+            right: 20px;
+        }
+
+        .carrusel-indicadores {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 10px;
+        }
+
+        .indicador {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .indicador.active {
+            background: #e67e22;
+            transform: scale(1.3);
+            border-color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hacemos-hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .patrocinio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .deportes-destacado {
+                grid-template-columns: 1fr;
+            }
+            
+            .masonry-grid {
+                grid-template-columns: 1fr;
+                grid-auto-rows: 300px;
+            }
+            
+            .masonry-item:nth-child(3n+1) {
+                grid-row: span 1;
+            }
+            
+            .carrusel-voley {
+                height: 350px;
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-1 { transition-delay: 0.2s; }
+        .delay-2 { transition-delay: 0.4s; }
+        .delay-3 { transition-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Header (con ID correcto) -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav>
+                <div class="logo-container">
+                    <img src="imagenes-fum/fundacion.jpg" alt="Logo FUMH" class="logo-img">
+                    <div class="logo-text">FUMH Buenavista</div>
+                </div>
+                <button class="hamburger" id="hamburger" aria-label="Menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="dropdown-menu" id="dropdownMenu">
+                    <li><a href="index.html#inicio" class="menu-enlace">Inicio</a></li>
+                    <li class="menu-item has-submenu">
+                        <a href="index.html#nosotros" class="menu-enlace">
+                            Nosotros 
+                            <span class="submenu-arrow">▼</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="vision.html" class="submenu-enlace"> Visión</a></li>
+                            <li><a href="mision.html" class="submenu-enlace"> Misión</a></li>
+                            <li><a href="director.html" class="submenu-enlace"> Director y Plantel</a></li>
+                            <li><a href="ubicacion.html" class="submenu-enlace">¿Dónde Trabajamos?</a></li>
+                            <li><a href="hacemos.html" class="submenu-enlace"> ¿Qué Hacemos?</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="index.html#programas" class="menu-enlace">Programas</a></li>
+                    <li><a href="index.html#ayudar" class="menu-enlace">Cómo Ayudar</a></li>
+                    <li><a href="index.html#contacto" class="menu-enlace">Contacto</a></li>
+                    <li><a href="ayuda-solidaria.html" class="menu-enlace">donar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PÁGINA ¿QUÉ HACEMOS? -->
+    <main class="hacemos-page">
+        <!-- Hero Section -->
+        <section class="hacemos-hero">
+            <div class="hacemos-hero-content">
+                <h1> ¿Qué Hacemos?</h1>
+                <p>Acciones concretas que transforman vidas día a día en FUMH Buenavista</p>
+            </div>
+        </section>
+
+        <div class="hacemos-container">
+            <!-- INTRO CON CIFRAS DE IMPACTO -->
+            <div class="intro-impacto">
+                <div class="impacto-item fade-in">
+                    <div class="impacto-icono">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <div class="impacto-numero">125+</div>
+                    <div class="impacto-texto">Niños y jóvenes atendidos</div>
+                </div>
+                <div class="impacto-item fade-in delay-1">
+                    <div class="impacto-icono">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="impacto-numero">120+</div>
+                    <div class="impacto-texto">Padrinos internacionales</div>
+                </div>
+                <div class="impacto-item fade-in delay-2">
+                    <div class="impacto-icono">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="impacto-numero">1,500+</div>
+                    <div class="impacto-texto">Cartas al año</div>
+                </div>
+                <div class="impacto-item fade-in delay-3">
+                    <div class="impacto-icono">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="impacto-numero">5</div>
+                    <div class="impacto-texto">Disciplinas deportivas</div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 1: ENTREGA DE MATERIALES ESCOLARES -->
+            <div class="seccion-titulo fade-in">
+                <h2>📚 Material Escolar</h2>
+                <p>Cada año iniciamos entregando mochilas, cuadernos y útiles a todos los niños</p>
+            </div>
+            
+            <div class="actividades-grid">
+                <div class="actividad-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Entrega de mochilas" class="actividad-imagen">
+                    <div class="actividad-contenido">
+                        <div class="actividad-badge">Cada enero</div>
+                        <h3><i class="fas fa-backpack"></i> Mochilas y Útiles</h3>
+                        <p>Al inicio del año escolar, cada niño recibe una mochila completamente equipada con cuadernos, lápices, colores y todos los materiales necesarios para su año académico.</p>
+                    </div>
+                </div>
+                
+                <div class="actividad-card fade-in delay-1">
+                    <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Niños con útiles" class="actividad-imagen">
+                    <div class="actividad-contenido">
+                        <div class="actividad-badge">Inclusión</div>
+                        <h3><i class="fas fa-pencil-alt"></i> Refuerzo Escolar</h3>
+                        <p>Además de los materiales, ofrecemos tutorías y seguimiento académico para asegurar que ningún niño se quede atrás en sus estudios.</p>
+                    </div>
+                </div>
+                
+                <div class="actividad-card fade-in delay-2">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Niños felices" class="actividad-imagen">
+                    <div class="actividad-contenido">
+                        <div class="actividad-badge">Alegría</div>
+                        <h3><i class="fas fa-smile"></i> Sonrisas que inspiran</h3>
+                        <p>Ver la emoción de los niños al recibir sus materiales es el mejor recordatorio de por qué hacemos esto.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: PATROCINIO (COMPASSION INTERNATIONAL) -->
+            <section class="patrocinio-section fade-in">
+                <div class="patrocinio-grid">
+                    <div class="patrocinio-contenido">
+                        <h3>🌍 Patrocinio Internacional</h3>
+                        <p>Cada niño en FUMH Buenavista tiene un padrino o madrina en el extranjero a través de Compassion International. Este vínculo va más allá de lo económico: es una relación de amor y esperanza.</p>
+                        
+                        <div class="patrocinio-stats">
+                            <div class="patrocinio-stat">
+                                <div class="numero">120+</div>
+                                <div class="label">Padrinos</div>
+                            </div>
+                            <div class="patrocinio-stat">
+                                <div class="numero">15+</div>
+                                <div class="label">Países</div>
+                            </div>
+                            <div class="patrocinio-stat">
+                                <div class="numero">20+</div>
+                                <div class="label">Años de historia</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1488521787991-44ad5e7d5a5d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Niño con carta" class="patrocinio-imagen">
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: CARTAS Y EQUIPO GAP -->
+            <div class="seccion-titulo fade-in">
+                <h2>✉️ Cartas que Conectan</h2>
+                <p>Cada mes, los niños escriben a sus padrinos, y los jóvenes GAP lideran este proceso</p>
+            </div>
+            
+            <div class="gap-grid">
+                <div class="gap-card fade-in">
+                    <img src="imagenes-fum/JAC.jpeg" alt="Joven escribiendo" class="gap-imagen">
+                    <div class="gap-info">
+                        <h4>María, 17 años</h4>
+                        <p>Líder del equipo de cartas</p>
+                    </div>
+                    <div class="gap-rol">
+                        <i class="fas fa-feather-alt"></i>
+                        Coordina a 8 jóvenes GAP
+                    </div>
+                </div>
+                
+                <div class="gap-card fade-in delay-1">
+                    <img src="imagenes-fum/JAC.jpeg" alt="Cartas escritas" class="gap-imagen">
+                    <div class="gap-info">
+                        <h4>Equipo de Cartas</h4>
+                        <p>Jóvenes voluntarios</p>
+                    </div>
+                    <div class="gap-rol">
+                        <i class="fas fa-envelope-open-text"></i>
+                        120+ cartas al mes
+                    </div>
+                </div>
+                
+                <div class="gap-card fade-in delay-2">
+                    <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Niños con cartas" class="gap-imagen">
+                    <div class="gap-info">
+                        <h4>Niños felices</h4>
+                        <p>Recibiendo respuestas</p>
+                    </div>
+                    <div class="gap-rol">
+                        <i class="fas fa-heart"></i>
+                        Vínculos que duran años
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 4: ATENCIÓN MÉDICA -->
+            <section class="medica-section fade-in">
+                <div class="seccion-titulo">
+                    <h2>🏥 Atención Médica</h2>
+                    <p>La salud de nuestros niños es prioridad. Acompañamiento y apoyo en cada etapa</p>
+                </div>
+                
+                <div class="medica-grid">
+                    <div class="medica-item">
+                        <div class="medica-icono">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <div class="medica-porcentaje">80% <small>| 100%</small></div>
+                        <h4>Cobertura según gravedad</h4>
+                        <p>La fundación cubre un porcentaje de los gastos médicos dependiendo de la situación. En casos críticos, el apoyo es total.</p>
+                    </div>
+                    
+                    <div class="medica-item">
+                        <div class="medica-icono">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="medica-porcentaje">4 <small>veces al año</small></div>
+                        <h4>Campañas médicas</h4>
+                        <p>Organizamos jornadas de salud con médicos voluntarios para chequeos generales.</p>
+                    </div>
+                    
+                    <div class="medica-item">
+                        <div class="medica-icono">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="medica-porcentaje">100%</div>
+                        <h4>Salud preventiva</h4>
+                        <p>Charlas sobre nutrición, higiene y prevención de enfermedades para niños y familias.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 5: ENSEÑANZA DE LA PALABRA -->
+            <div class="actividades-grid">
+                <div class="actividad-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Biblia" class="actividad-imagen">
+                    <div class="actividad-contenido">
+                        <div class="actividad-badge">Diario</div>
+                        <h3><i class="fas fa-bible"></i> Enseñanza de la Palabra</h3>
+                        <p>Devocionales diarios, estudio bíblico y formación en valores cristianos. Cada niño crece en su fe y conocimiento de Dios.</p>
+                    </div>
+                </div>
+                
+                <div class="actividad-card fade-in delay-1">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Niños orando" class="actividad-imagen">
+                    <div class="actividad-contenido">
+                        <div class="actividad-badge">Formación</div>
+                        <h3><i class="fas fa-pray"></i> Discipulado</h3>
+                        <p>Acompañamiento espiritual personalizado para que cada niño desarrolle una relación genuina con Jesús.</p>
+                    </div>
+                </div>
+                
+                <div class="actividad-card fade-in delay-2">
+                    <img src="imagenes-fum/CAP-CAPACITATION.jpeg" alt="Jóvenes" class="actividad-imagen">
+                    <div class="actividad-contenido">
+                        <div class="actividad-badge">Liderazgo</div>
+                        <h3><i class="fas fa-hands-helping"></i> Jóvenes líderes</h3>
+                        <p>Los jóvenes GAP son capacitados para tomar liderazgo en la iglesia y en la comunidad.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 6: DEPORTES Y OLIMPIADAS -->
+            <section class="deportes-section fade-in">
+                <div class="deportes-destacado">
+                    <div class="deportes-contenido">
+                        <h3> Voleibol FUMH</h3>
+                        <p>Contamos con un equipo de voleibol formado por jóvenes de la institución y la iglesia. El deporte como herramienta de formación y hermandad.</p>
+                        <ul class="deportes-lista">
+                            <li><i class="fas fa-check-circle"></i> Entrenamientos semanales</li>
+                            <li><i class="fas fa-check-circle"></i> Equipo mixto</li>
+                            <li><i class="fas fa-check-circle"></i> Valores: trabajo en equipo, disciplina</li>
+                        </ul>
+                    </div>
+                    <div class="deportes-imagen">
+                        <div class="carrusel-voley" id="carruselVoley">
+                            <img src="imagenes-fum/deporte1.jpeg" alt="Voleibol 1" class="carrusel-imagen active">
+                            <img src="imagenes-fum/deporte2.jpeg" alt="Voleibol 2" class="carrusel-imagen">
+                            <img src="imagenes-fum/deporte3.jpeg" alt="Voleibol 3" class="carrusel-imagen">
+                            <img src="imagenes-fum/deporte4.jpeg" alt="Voleibol 4" class="carrusel-imagen">
+                            
+                            <button class="carrusel-control carrusel-prev" onclick="cambiarImagen(-1)">❮</button>
+                            <button class="carrusel-control carrusel-next" onclick="cambiarImagen(1)">❯</button>
+                        </div>
+                        
+                        <div class="carrusel-indicadores">
+                            <span class="indicador active" onclick="irAImagen(0)"></span>
+                            <span class="indicador" onclick="irAImagen(1)"></span>
+                            <span class="indicador" onclick="irAImagen(2)"></span>
+                            <span class="indicador" onclick="irAImagen(3)"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="text-align: center; margin: 60px 0 30px; font-size: 2rem;">🏆 Olimpiadas Inter-municipios</h3>
+                <div class="olimpiadas-grid">
+                    <div class="olimpiada-card">
+                        <i class="fas fa-futbol" style="font-size: 3rem; color: #3498db;"></i>
+                        <h4>Fútbol</h4>
+                        <p>Categorías infantil y juvenil</p>
+                    </div>
+                    <div class="olimpiada-card">
+                        <i class="fas fa-volleyball-ball" style="font-size: 3rem; color: #e74c3c;"></i>
+                        <h4>Voleibol</h4>
+                        <p>Femenino y masculino</p>
+                    </div>
+                    <div class="olimpiada-card">
+                        <i class="fas fa-running" style="font-size: 3rem; color: #27ae60;"></i>
+                        <h4>Atletismo</h4>
+                        <p>Carreras, saltos, lanzamientos</p>
+                    </div>
+                    <div class="olimpiada-card">
+                        <i class="fas fa-medal" style="font-size: 3rem; color: #f39c12;"></i>
+                        <h4>Valores</h4>
+                        <p>Más que competir, compartir</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GALERÍA FINAL -->
+            <section class="galeria-final fade-in">
+                <h2>📸 Momentos que nos definen</h2>
+                <div class="masonry-grid">
+                    <div class="masonry-item">
+                        <img src="https://images.unsplash.com/photo-1488521787991-44ad5e7d5a5d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Niños">
+                        <div class="masonry-overlay">
+                            <h4>Patrocinio</h4>
+                            <p>Cada niño tiene un padrino</p>
+                        </div>
+                    </div>
+                    <div class="masonry-item">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Entrega">
+                        <div class="masonry-overlay">
+                            <h4>Material escolar</h4>
+                            <p>Mochilas y útiles para todos</p>
+                        </div>
+                    </div>
+                    <div class="masonry-item">
+                        <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Voleibol">
+                        <div class="masonry-overlay">
+                            <h4>Equipo de voleibol</h4>
+                            <p>Jóvenes talentosos</p>
+                        </div>
+                    </div>
+                    <div class="masonry-item">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Cartas">
+                        <div class="masonry-overlay">
+                            <h4>Cartas a padrinos</h4>
+                            <p>Conexión mensual</p>
+                        </div>
+                    </div>
+                    <div class="masonry-item">
+                        <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Biblia">
+                        <div class="masonry-overlay">
+                            <h4>Enseñanza bíblica</h4>
+                            <p>Fundamento de fe</p>
+                        </div>
+                    </div>
+                    <div class="masonry-item">
+                        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Olimpiadas">
+                        <div class="masonry-overlay">
+                            <h4>Olimpiadas</h4>
+                            <p>Compartiendo con otros municipios</p>
+                        </div>
+                    </div>
+                    <div class="masonry-item">
+                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Oración">
+                        <div class="masonry-overlay">
+                            <h4>Devocional</h4>
+                            <p>Comenzando el día con Dios</p>
+                        </div>
+                    </div>
+                    <div class="masonry-item">
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Jóvenes">
+                        <div class="masonry-overlay">
+                            <h4>Equipo GAP</h4>
+                            <p>Líderes del mañana</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CALL TO ACTION FINAL -->
+            <section style="text-align: center; background: linear-gradient(135deg, #2c3e50, #1a2632); padding: 60px; border-radius: 30px; color: white; margin: 80px 0;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 20px;">✨ Todo esto hacemos por ellos</h2>
+                <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px;">Y lo hacemos con amor, con fe y con la certeza de que cada esfuerzo vale la pena cuando vemos sus sonrisas.</p>
+                <a href="index.html#contacto" style="background: #e74c3c; color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: bold; display: inline-block;">Conoce más sobre nosotros</a>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3>FUMH Buenavista</h3>
+                <p>Centro Compassion International - Transformando vidas con el amor de Cristo</p>
+                <p>© 2024 Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botones Flotantes -->
+    <div class="botones-flotantes-redes">
+        <a href="https://www.facebook.com/ezequiel.choredaza.5" class="btn-red-flotante btn-red-facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.tiktok.com/@user27_09_2006" class="btn-red-flotante btn-red-tiktok">
+            <i class="fab fa-tiktok"></i>
+        </a>
+        <a href="https://wa.me/59174667906" class="btn-red-flotante btn-red-whatsapp">
+            <i class="fab fa-whatsapp"></i>
+            <span class="badge-whatsapp">!</span>
+        </a>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animaciones al scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            function checkFade() {
+                fadeElements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 100) {
+                        el.classList.add('visible');
+                    }
+                });
+            }
+            
+            checkFade();
+            window.addEventListener('scroll', checkFade);
+            
+            console.log('🛠️ Página ¿Qué Hacemos? cargada');
+        });
+        
+        // ===== CARRUSEL DE VOLEIBOL =====
+        let indiceActual = 0;
+        let intervalo;
+        const imagenes = document.querySelectorAll('.carrusel-imagen');
+        const indicadores = document.querySelectorAll('.indicador');
+        
+        function mostrarImagen(indice) {
+            if (imagenes.length === 0) return;
+            imagenes.forEach(img => img.classList.remove('active'));
+            indicadores.forEach(ind => ind.classList.remove('active'));
+            
+            indiceActual = (indice + imagenes.length) % imagenes.length;
+            imagenes[indiceActual].classList.add('active');
+            if (indicadores[indiceActual]) indicadores[indiceActual].classList.add('active');
+        }
+        
+        function cambiarImagen(direccion) {
+            clearInterval(intervalo);
+            mostrarImagen(indiceActual + direccion);
+            iniciarCarrusel();
+        }
+        
+        function irAImagen(indice) {
+            clearInterval(intervalo);
+            mostrarImagen(indice);
+            iniciarCarrusel();
+        }
+        
+        function iniciarCarrusel() {
+            if (imagenes.length === 0) return;
+            intervalo = setInterval(() => {
+                mostrarImagen(indiceActual + 1);
+            }, 4000);
+        }
+        
+        // Iniciar el carrusel si existe
+        if (imagenes.length > 0) {
+            iniciarCarrusel();
+        }
+        
+        // Pausar al pasar el mouse
+        const carrusel = document.getElementById('carruselVoley');
+        if (carrusel) {
+            carrusel.addEventListener('mouseenter', () => clearInterval(intervalo));
+            carrusel.addEventListener('mouseleave', iniciarCarrusel);
+        }
+    </script>
+</body>
+</html>
